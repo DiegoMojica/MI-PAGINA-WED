@@ -20,7 +20,12 @@ export default defineConfig({
     headers: securityHeaders,
   },
   preview: {
-    headers: securityHeaders,
+    // Misma CSP que producción (public/_headers) para detectar bloqueos antes de publicar.
+    headers: {
+      ...securityHeaders,
+      "Content-Security-Policy":
+        "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://cloudflareinsights.com https://*.cloudflareinsights.com; form-action 'self' https://formsubmit.co",
+    },
   },
   resolve: {
     alias: {
