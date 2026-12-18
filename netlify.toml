@@ -1,0 +1,30 @@
+# Configuración de Netlify para escalvia.com
+# Las cabeceras de seguridad (CSP, HSTS, etc.) están en public/_headers,
+# que Vite copia a dist/ y Netlify aplica automáticamente.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# www -> dominio principal (una sola URL para Google)
+[[redirects]]
+  from = "https://www.escalvia.com/*"
+  to = "https://escalvia.com/:splat"
+  status = 301
+  force = true
+
+# Subdominio de Netlify -> dominio principal (evita contenido duplicado en Google)
+[[redirects]]
+  from = "https://escalvia.netlify.app/*"
+  to = "https://escalvia.com/:splat"
+  status = 301
+  force = true
+
+# Aplicación de una sola página: cualquier ruta sirve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
