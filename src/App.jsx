@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  BedDouble,
   Bot,
+  Briefcase,
+  Car,
+  ExternalLink,
+  GraduationCap,
+  MapPin,
+  ShoppingCart,
+  Ticket,
+  UtensilsCrossed,
   ChartNoAxesColumn,
   ChevronDown,
   CircleCheck,
@@ -43,7 +52,7 @@ const WHATSAPP_DEFAULT = whatsappLink("Hola Escalvia, quiero cotizar un proyecto
 
 const navItems = [
   { label: "Servicios", href: "#servicios" },
-  { label: "Cómo trabajamos", href: "#proceso" },
+  { label: "Demos", href: "#demos" },
   { label: "Proyectos", href: "#proyectos" },
   { label: "Nosotros", href: "#nosotros" },
   { label: "Preguntas", href: "#preguntas" },
@@ -110,21 +119,73 @@ const heroCapabilities = [
   { title: "Sistemas internos", text: "Control y trazabilidad.", icon: LayoutPanelTop },
 ];
 
+const PORTFOLIO_URL = "https://diegomojica.pages.dev";
+
+const demos = [
+  {
+    name: "Inventario Pro",
+    sector: "Tiendas",
+    tagline: "Tu tienda bajo control, sin hojas de cálculo.",
+    icon: ShoppingCart,
+    features: ["Punto de venta táctil", "Alertas cuando algo se agota", "Facturas con IVA listas para imprimir", "Ganancia real por producto"],
+    tech: "Vue 3 · Node.js · MongoDB",
+    href: `${PORTFOLIO_URL}/demos/tienda/#demo`,
+    accent: "from-[#2563eb] to-[#1e3a8a]",
+  },
+  {
+    name: "Sazón POS",
+    sector: "Restaurantes",
+    tagline: "Del pedido a la cocina en un toque.",
+    icon: UtensilsCrossed,
+    features: ["Mesas libres, ocupadas y por cobrar", "Comandas a la pantalla de cocina", "Cobro con propina, Nequi o tarjeta", "Pensado para tableta"],
+    tech: "Vue 3 · Chart.js · diseño táctil",
+    href: `${PORTFOLIO_URL}/demos/restaurante/#demo`,
+    accent: "from-[#ea580c] to-[#9a3412]",
+  },
+  {
+    name: "HotelDesk",
+    sector: "Hoteles",
+    tagline: "Cada huésped, bien recibido.",
+    icon: BedDouble,
+    features: ["Calendario que impide reservas dobles", "Llegadas y salidas del día", "Check-in, check-out y limpieza", "Ocupación e ingresos del mes"],
+    tech: "Vue 3 · Chart.js",
+    href: `${PORTFOLIO_URL}/demos/hotel/#demo`,
+    accent: "from-[#0d9488] to-[#115e59]",
+  },
+  {
+    name: "PKC·001",
+    sector: "Parqueaderos",
+    tagline: "Entra, cobra y sale en segundos.",
+    icon: Car,
+    features: ["Placas de carro y moto validadas", "Cobro por minuto con tope diario", "Cupos en tiempo real y mensualidades", "Cierre de caja exportable"],
+    tech: "Vue 3 · pruebas automáticas",
+    href: `${PORTFOLIO_URL}/demos/parqueadero/#demo`,
+    accent: "from-[#7c3aed] to-[#4c1d95]",
+  },
+];
+
+const experienceHighlights = [
+  "Módulos de salud, contabilidad, nómina, costos e inventarios usados por hospitales y empresas de la región.",
+  "Modernización de sistemas antiguos en COBOL a aplicaciones web y de escritorio modernas.",
+  "APIs e integraciones entre sistemas internos y de terceros.",
+  "Soluciones de ventanilla única para empresas de servicios públicos.",
+  "Atención directa a clientes: levantamiento de requerimientos y capacitación de usuarios.",
+];
+
 const techStack = [
+  "Vue.js",
   "React",
-  "TypeScript",
   "Node.js",
+  "Express",
   ".NET / C#",
-  "Python",
-  "PHP",
-  "Flutter",
-  "Android",
-  "PostgreSQL",
-  "SQL Server",
+  "Electron",
+  "Quasar",
   "MongoDB",
-  "Firebase",
-  "Docker",
-  "WhatsApp API",
+  "PostgreSQL",
+  "Tailwind CSS",
+  "Flutter",
+  "Socket.IO",
+  "COBOL (modernización)",
 ];
 
 const testimonial = {
@@ -580,6 +641,88 @@ function App() {
           </div>
         </section>
 
+        {/* ───────── Demos en vivo ───────── */}
+        <section id="demos" className="relative z-10 scroll-mt-20 bg-[linear-gradient(160deg,#0b1f55,#0f2f84)] py-20 md:py-24">
+          <div className="mx-auto w-[min(1180px,92%)]">
+            <SectionTitle
+              light
+              eyebrow="Portafolio · Demos en vivo"
+              title="Pruébalo antes de comprarlo"
+              text="Sistemas listos para negocios reales. Ábrelos y úsalos desde tu celular o computador: así funcionaría en tu empresa, adaptado a tu medida."
+            />
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {demos.map((demo) => (
+                <Card key={demo.name} className="reveal flex h-full flex-col overflow-hidden border-0 bg-white">
+                  <div className={`flex items-center gap-4 bg-gradient-to-br ${demo.accent} p-5 text-white`}>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/30">
+                      <demo.icon size={28} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-[0.08em] text-white/80">{demo.sector}</p>
+                      <h3 className="text-2xl font-extrabold leading-tight">{demo.name}</h3>
+                      <p className="text-sm text-white/90">{demo.tagline}</p>
+                    </div>
+                  </div>
+                  <CardContent className="flex flex-1 flex-col gap-4 p-5">
+                    <ul className="grid gap-1.5 text-sm text-[#344f7d] sm:grid-cols-2">
+                      {demo.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2">
+                          <CircleCheck size={15} className="mt-0.5 shrink-0 text-[var(--primary)]" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-xs font-semibold text-[var(--muted-foreground)]">{demo.tech}</p>
+                    <div className="mt-auto flex flex-col gap-2 sm:flex-row">
+                      <Button className="w-full sm:flex-1" asChild>
+                        <a href={demo.href} target="_blank" rel="noreferrer">
+                          Abrir demo <ExternalLink size={16} />
+                        </a>
+                      </Button>
+                      <Button variant="secondary" className="w-full sm:flex-1" onClick={() => quoteService("Software a medida")}>
+                        Quiero uno así
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <Card className="reveal mt-5 border-0 bg-white/8 text-white ring-1 ring-white/15">
+              <CardContent className="flex flex-col gap-4 p-5 md:flex-row md:items-center">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/12 text-white">
+                  <Ticket size={24} />
+                </span>
+                <div className="flex-1">
+                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#9cb8ff]">Proyecto de grado</p>
+                  <p className="text-lg font-extrabold">Sistema de tickets de soporte con inteligencia artificial</p>
+                  <p className="mt-1 text-sm text-white/80">
+                    Soporte multiempresa con 4 roles, tiempos de respuesta (SLA), notificaciones en tiempo real, reportes PDF y un
+                    chatbot con IA que crea tickets solo. React · Node.js · MongoDB · Socket.IO
+                  </p>
+                </div>
+                <Button variant="secondary" className="shrink-0" asChild>
+                  <a href="https://github.com/DiegoMojica/PROYECTO-DE-GRADO" target="_blank" rel="noreferrer">
+                    Ver código <Github size={16} />
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <div className="reveal mt-8 text-center">
+              <a
+                href={PORTFOLIO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-bold text-[#bcd0ff] underline-offset-4 hover:text-white hover:underline"
+              >
+                Ver portafolio completo <ExternalLink size={16} />
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ───────── Cómo trabajamos ───────── */}
         <section id="proceso" className="relative z-10 scroll-mt-20 bg-[var(--muted)] py-20 md:py-24">
           <div className="mx-auto w-[min(1180px,92%)]">
@@ -672,38 +815,69 @@ function App() {
 
         {/* ───────── Nosotros ───────── */}
         <section id="nosotros" className="relative z-10 scroll-mt-20 bg-[var(--muted)] py-20 md:py-24">
-          <div className="mx-auto grid w-[min(1180px,92%)] gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+          <div className="mx-auto grid w-[min(1180px,92%)] gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-start">
             <div className="reveal rounded-[24px] bg-[linear-gradient(170deg,#0d388f,#1751ce)] p-7 text-white shadow-[0_18px_46px_rgba(10,28,58,0.16)]">
               <div className="inline-flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 ring-1 ring-white/35">
                 <img src="/logo-escalvia.webp" alt="Logo Escalvia" width="256" height="256" loading="lazy" decoding="async" className="h-18 w-18 rounded-2xl object-cover" />
               </div>
-              <h3 className="mt-5 text-2xl font-extrabold">Escalvia</h3>
-              <p className="mt-1 text-white/90">Escalar + vía: la vía tecnológica para que tu negocio crezca.</p>
+              <h3 className="mt-5 text-2xl font-extrabold">Diego Mojica</h3>
+              <p className="mt-1 text-white/90">Fundador de Escalvia · Ingeniero de Software · Desarrollador Full Stack</p>
+              <ul className="mt-4 space-y-1.5 text-sm text-white/85">
+                <li className="flex items-center gap-2">
+                  <MapPin size={15} className="shrink-0" /> Villavicencio, Meta · trabajo remoto en toda Colombia
+                </li>
+                <li className="flex items-center gap-2">
+                  <GraduationCap size={15} className="shrink-0" /> Universidad Manuela Beltrán
+                </li>
+              </ul>
               <div className="mt-6 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20">
-                  <p className="text-2xl font-extrabold">3+ años</p>
-                  <p className="text-xs text-white/80">de experiencia profesional</p>
+                  <p className="text-2xl font-extrabold">4+ años</p>
+                  <p className="text-xs text-white/80">desarrollando software empresarial</p>
                 </div>
                 <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20">
-                  <p className="text-2xl font-extrabold">4+ sectores</p>
-                  <p className="text-xs text-white/80">salud, hoteles, servicios y más</p>
+                  <p className="text-2xl font-extrabold">4 demos</p>
+                  <p className="text-xs text-white/80">en vivo listos para probar</p>
                 </div>
               </div>
+              <a
+                href="https://www.linkedin.com/in/ingdiegomojica/"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white hover:underline"
+              >
+                <Linkedin size={16} /> Ver perfil en LinkedIn
+              </a>
             </div>
 
             <div className="reveal">
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.08em] text-[var(--primary)]">Nosotros</p>
-              <h2 className="text-3xl font-extrabold leading-tight md:text-[2.4rem]">Ingeniería seria con visión de negocio</h2>
+              <h2 className="text-3xl font-extrabold leading-tight md:text-[2.4rem]">Experiencia real en software que se usa todos los días</h2>
               <p className="mt-4 text-[var(--muted-foreground)]">
-                Escalvia nace para resolver problemas reales con una ruta clara: analizar, construir y escalar. Priorizamos el
-                impacto en tu negocio y que la solución sea fácil de usar para tu equipo y tus clientes.
+                Escalvia nace en 2026 para ayudar a empresas y negocios a crecer con tecnología: páginas web, software a la
+                medida, apps móviles, automatización e inteligencia artificial.
               </p>
               <p className="mt-3 text-[var(--muted-foreground)]">
-                Fundada por <strong className="text-[#1e355e]">Diego Mojica</strong>, ingeniero de software con experiencia
-                construyendo y manteniendo sistemas para salud, hoteles, servicios públicos y sitios corporativos.
+                Detrás está <strong className="text-[#1e355e]">Diego Mojica</strong>, con más de 4 años como desarrollador full
+                stack en <strong className="text-[#1e355e]">SC-Prosoft</strong>, construyendo software empresarial para clientes
+                de salud, servicios públicos, hotelería, correspondencia y empresas privadas.
               </p>
 
-              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-white p-4">
+              <div className="mt-5 rounded-2xl border border-[var(--border)] bg-white p-5">
+                <p className="flex items-center gap-2 text-sm font-extrabold text-[#1e355e]">
+                  <Briefcase size={16} className="text-[var(--primary)]" /> Experiencia destacada
+                </p>
+                <ul className="mt-3 space-y-2 text-sm text-[#344f7d]">
+                  {experienceHighlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CircleCheck size={15} className="mt-0.5 shrink-0 text-[var(--primary)]" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-white p-4">
                 <Lock size={20} className="mt-0.5 shrink-0 text-[var(--primary)]" />
                 <p className="text-sm text-[#344f7d]">
                   <strong>Seguridad desde el inicio:</strong> HTTPS, buenas prácticas de protección y código mantenible en
