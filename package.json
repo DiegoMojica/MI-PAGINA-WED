@@ -10,7 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/schibsted-grotesk": "^6.0.0",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/montserrat": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.0",
     "@tailwindcss/vite": "^4.2.1",
     "lucide-react": "^0.577.0",

@@ -9,8 +9,9 @@ export const enlaceWhatsapp = (texto = "Hola Escalvia, quiero cotizar un proyect
 
 export const secciones = [
   ["servicios", "Servicios"],
-  ["proyectos", "Proyectos"],
-  ["calidad", "Calidad"],
+  ["clientes", "Clientes"],
+  ["sistemas", "Sistemas"],
+  ["ingenieria", "Ingeniería"],
   ["proceso", "Proceso"],
   ["empresa", "Empresa"],
 ];
@@ -23,12 +24,12 @@ export const sistemas = [
 ];
 
 export const servicios = [
-  { nombre: "Software a la medida", texto: "Un solo sistema para tu operación, tus datos y tu equipo, hecho según tu forma de trabajar.", incluye: ["Paneles administrativos", "Roles y permisos", "Reportes"] },
-  { nombre: "Páginas web", texto: "Un sitio que explica bien lo que haces y lleva al cliente a escribirte.", incluye: ["Adaptada a celular", "Preparada para Google", "Contacto por WhatsApp"] },
-  { nombre: "Aplicaciones móviles", texto: "Aplicaciones para Android y multiplataforma, conectadas a los sistemas que ya usas.", incluye: ["Android y Flutter", "Conexión con otros sistemas", "Publicación en la tienda"] },
-  { nombre: "Modernización de sistemas", texto: "Pasamos programas en COBOL, de escritorio o en Excel a una aplicación web, sin perder tus datos.", incluye: ["Análisis del sistema actual", "Migración por etapas", "Capacitación del equipo"] },
-  { nombre: "Automatización e integraciones", texto: "Tus programas se comunican entre sí y las tareas repetidas dejan de hacerse a mano.", incluye: ["Flujos automáticos", "Alertas y reportes", "WhatsApp y correo"] },
-  { nombre: "Inteligencia artificial", texto: "Asistentes que responden las preguntas frecuentes y registran las solicitudes de tus clientes.", incluye: ["Asistentes virtuales", "Clasificación de solicitudes", "Paso a una persona cuando hace falta"] },
+  { nombre: "Software a la medida", escena: "sistema", texto: "Un solo sistema para tu operación, tus datos y tu equipo, hecho según tu forma de trabajar.", incluye: ["Paneles administrativos", "Roles y permisos", "Reportes"] },
+  { nombre: "Páginas web", escena: "web", texto: "Un sitio que explica bien lo que haces y lleva al cliente a escribirte.", incluye: ["Adaptada a celular", "Preparada para Google", "Contacto por WhatsApp"] },
+  { nombre: "Aplicaciones móviles", escena: "app", texto: "Aplicaciones para Android y multiplataforma, conectadas a los sistemas que ya usas.", incluye: ["Android y Flutter", "Conexión con otros sistemas", "Publicación en la tienda"] },
+  { nombre: "Modernización de sistemas", escena: "migra", texto: "Pasamos programas en COBOL, de escritorio o en Excel a una aplicación web, sin perder tus datos.", incluye: ["Análisis del sistema actual", "Migración por etapas", "Capacitación del equipo"] },
+  { nombre: "Automatización e integraciones", escena: "flujo", texto: "Tus programas se comunican entre sí y las tareas repetidas dejan de hacerse a mano.", incluye: ["Flujos automáticos", "Alertas y reportes", "WhatsApp y correo"] },
+  { nombre: "Inteligencia artificial", escena: "charla", texto: "Asistentes que responden las preguntas frecuentes y registran las solicitudes de tus clientes.", incluye: ["Asistentes virtuales", "Clasificación de solicitudes", "Paso a una persona cuando hace falta"] },
 ];
 
 export const pasos = [
@@ -38,30 +39,18 @@ export const pasos = [
   ["Entrega", "Publicamos, capacitamos a tu equipo y damos soporte."],
 ];
 
-/* Nombres reales de las pruebas del repositorio del portafolio */
-export const pruebas = [
-  "calcula subtotal, IVA del 19 % y total",
-  "rechaza cantidades inválidas o precios negativos",
-  "total, propina y cambio",
-  "evita la sobreventa",
-  "valida los datos del huésped",
-  "cobro por minuto",
-  "tope diario y varios días",
-  "bloquea tras 5 intentos fallidos",
-];
-
 export const garantias = [
-  ["Pruebas automáticas", "Las reglas de dinero, reservas y existencias se comprueban solas cada vez que cambia el código."],
-  ["Seguridad desde el inicio", "Conexión cifrada, validación de datos y permisos por usuario en cada sistema."],
+  ["Pruebas automáticas", "Las cuentas de dinero, reservas y existencias se comprueban solas en cada cambio. Nuestros cuatro sistemas de demostración pasan 25 de 25 pruebas."],
+  ["Seguridad desde el inicio", "Conexión cifrada, validación de datos y permisos por usuario."],
   ["Código que se puede mantener", "Queda ordenado y documentado para seguir creciendo sin empezar de cero."],
 ];
 
-export const tecnologias = [
-  ["Interfaz", "Vue.js, Quasar, React, Tailwind CSS"],
+/* De arriba hacia abajo: lo que ve la persona usuaria hasta donde viven los datos */
+export const capas = [
+  ["Pantallas", "Vue.js, Quasar, React, Tailwind CSS, Flutter"],
   ["Servidor", "Node.js, Express, .NET y C#"],
-  ["Datos", "MongoDB, PostgreSQL"],
-  ["Escritorio y móvil", "Electron, Flutter"],
-  ["Sistemas heredados", "COBOL"],
+  ["Datos", "MongoDB y PostgreSQL"],
+  ["Sistemas que ya tienes", "COBOL, programas de escritorio y Excel"],
 ];
 
 export const preguntas = [

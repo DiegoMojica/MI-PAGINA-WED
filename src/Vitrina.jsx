@@ -13,16 +13,16 @@ export default function Vitrina() {
   }, [activo]);
 
   return (
-    <div className="ancho">
+    <div>
       <div className="grid grid-cols-2 lg:grid-cols-4" role="group" aria-label="Sistemas de demostración">
         {sistemas.map((x, i) => (
           <button key={x.id} type="button" aria-pressed={i === activo} onClick={() => setActivo(i)} className={`turno ${i === activo ? "turno-activo" : ""}`}>
-            <span className="block text-[15px] text-white/70">{x.sector}</span>
+            <span className="block text-[15px] opacity-80">{x.sector}</span>
             <span className="block text-lg font-semibold sm:text-xl">{x.nombre}</span>
           </button>
         ))}
       </div>
-      <div className="relative aspect-[39/50] sm:aspect-[16/10] overflow-hidden rounded-b-lg bg-white shadow-[0_40px_80px_-30px_#04122e]">
+      <div className="relative aspect-[39/50] sm:aspect-[16/10] overflow-hidden rounded-b-xl bg-white shadow-[0_40px_70px_-40px_#071f45]">
         {sistemas.map((x, i) => (
           <picture key={x.id}><source media="(max-width: 639px)" srcSet={`/images/sistemas/${x.id}-cel.webp`} /><img src={`/images/sistemas/${x.id}.webp`} alt={i === activo ? `Pantalla de ${x.nombre}` : ""} width="1440" height="900" loading={i ? "lazy" : "eager"} className={`pantalla ${i === activo ? "pantalla-activa" : ""}`} /></picture>
         ))}
